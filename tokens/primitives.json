@@ -532,11 +532,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1451,
-            0.3882,
-            0.9216
+            0.1216,
+            0.3529,
+            0.8784
           ],
-          "hex": "#2563eb"
+          "hex": "#1f5ae0"
         },
         "$extensions": {
           "com.figma": {
