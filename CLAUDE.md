@@ -17,21 +17,69 @@ One design system shared by several brands, each with several themes. The curren
 - The file has community libraries enabled (Material 3, Simple Design System, Apple UI kits). Do not use their variables or components unless asked.
 - If something is missing or inconsistent in Figma, flag it instead of inventing a value.
 
-## Not decided yet
-
-Ask the user before generating code that depends on these:
-
-- Target platform (React, plain CSS, iOS or other)
-
-## From Figma to code
+## Variables: from Figma to code
 
 1. The "Send to Code" plugin (`figma-plugin/`) checks the variables and opens or updates a GitHub PR. No AI.
 2. The PR changes `tokens/`, in the Design Tokens format (2025.10), and `css/tokens.css`, made from it. Never edit those files by hand. The Tokens check on GitHub fails if they do not match.
-3. Components use only the Semantic and Layout names, such as `--accent-default`.
 
 `variables/` holds the rules and conversions shared by the plugin, the `figma-variables` skill and the Tokens check. Only its `scripts/` and `tests/` may use Node APIs, because the plugin bundles the rest. After changing it, run `npm test` and `npm run build:plugin`. If the change affects the CSS, also run `npm run build:css` and commit the result.
 
-Planned, not built: for components, the plugin creates a GitHub issue with the `agent` label, and an agent implements it.
+## Components
+
+Status: planned, nothing below is built yet. The user and Claude build the Button together first. Every later component is built by the agent, with the Button as its example.
+
+### Where the truth lives
+
+| What | Source of truth | In code |
+| --- | --- | --- |
+| Colours, sizes, spacing | Figma variables | `tokens/`, `css/tokens.css` |
+| How it looks | Figma component | CSS that matches it |
+| When to use it, behaviour, accessibility, props | Figma spec, on the component's page | `spec.md`, an exact copy |
+| How it works inside | React code | The code itself |
+
+- Never edit `spec.md` by hand. Change the spec in Figma and send it again.
+- If the spec and the Figma component disagree, stop and say so. Do not choose one.
+
+### Structure
+
+One folder per component:
+
+```
+components/button/
+  spec.md             copy of the Figma spec
+  button.tsx          React and TypeScript
+  button.module.css   CSS Modules
+  button.test.tsx     tests in a real browser
+  button.stories.tsx  Storybook
+  button.figma.ts     Code Connect
+```
+
+- Use only the Semantic and Layout names from `css/tokens.css`, such as `--accent-default`. No raw colours or sizes where a variable exists, and no `--brand-` or `--primitives-` names.
+- Start from the native HTML element. Use a UI library only where the browser does not handle the behaviour, such as menus and dialogs.
+- No brand or theme code in a component.
+- Several apps use the components, so they ship as one npm package together with the CSS.
+
+### From Figma to code
+
+1. In Figma, the designer selects the component, clicks Send to Code and pastes its spec. Plugins cannot read Figma specs, but pasting keeps the Markdown intact. If Figma adds [read access for plugins](https://forum.figma.com/suggest-a-feature-11/plugin-api-read-access-to-figma-specs-content-61270), drop the paste step.
+2. The plugin checks, without AI, that the spec is for this component, has every section and names the variables the component uses, that the component uses only Semantic and Layout variables, and that those are already in `main`.
+3. It creates a GitHub issue with the `agent` label, the full spec and a link to the component.
+4. The agent builds the component and opens a PR. A script, not the agent, copies the spec from the issue into `spec.md`. The agent cannot open Figma, so the issue must hold all it needs.
+5. Checks run, and a person reviews and merges.
+
+### Checks
+
+- Figma, by the plugin: raw colours and sizes, missing spec sections.
+- Component code, by linters: accessibility mistakes, raw colours, Brand or Primitives names.
+- Component in a browser, by tests: contrast, labels, keyboard focus, tap size.
+- Product apps, by shared lint rules: plain HTML elements where a component exists, raw colours, accessibility mistakes.
+- Linters do not cover all of accessibility. A person checks that labels are clear and screen readers make sense.
+
+### For product teams
+
+- The Figma file is published as a library. Each component's description says when to use it.
+- Guidelines files in the library tell Figma's own agent how to combine components. They do not reach other agents, so the npm package carries the same rules.
+- Code Connect shows the React code in Figma.
 
 ## Keeping features separate
 
