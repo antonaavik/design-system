@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { mockFigma } from './mock-figma.mjs';
+import { mockFigma } from '../../../../core/tests/mock-figma.mjs';
 import { readJson } from '../scripts/lib.mjs';
-import { verify } from '../scripts/verify.mjs';
+import { verify } from '../../../../core/verify.mjs';
 import { merge } from '../scripts/merge.mjs';
 import { diff, scripts } from '../scripts/plan.mjs';
 
 const source = (f) => readFileSync(new URL(`../scripts/figma/${f}`, import.meta.url), 'utf8');
-const fixture = () => readJson(new URL('./fixture.json', import.meta.url));
+const fixture = () => readJson(new URL('../../../../core/tests/fixture.json', import.meta.url));
 const AsyncFunction = (async () => {}).constructor;
 const run = (code, figma) => new AsyncFunction('figma', code)(figma);
 const get = (doc, col, name) => doc.collections.find((c) => c.name === col).variables.find((v) => v.name === name);
@@ -42,6 +42,7 @@ const broken = {
   'unscoped semantic': [(d) => { get(d, 'Semantic', 'bg/canvas').scopes = ['ALL_SCOPES']; }, /needs specific scopes/],
   'appearance name': [(d) => { get(d, 'Semantic', 'bg/overlay').name = 'bg/dark-green'; }, /named by appearance/],
   'untested text colour': [(d) => { d.collections[2].variables.push({ ...get(d, 'Semantic', 'text/default'), name: 'text/link' }); }, /no contrast pair/],
+  'variable that is also a group': [(d) => { d.collections[2].variables.push({ ...get(d, 'Semantic', 'bg/canvas'), name: 'bg/canvas/quiet' }); }, /cannot also be a group/],
   'type mismatch': [(d) => { get(d, 'Brand', 'primary/600').values.Insurance = '{Primitives.size/16}'; }, /COLOR points to FLOAT/],
 };
 for (const [name, [spoil, expected]] of Object.entries(broken)) test(`verify catches: ${name}`, () => {

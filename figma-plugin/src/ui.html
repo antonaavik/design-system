@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 12px/1.5 Inter, system-ui, sans-serif; color: var(--figma-color-text); background: var(--figma-color-bg); }
+  main { flex: 1; overflow: auto; padding: 16px; }
+  footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--figma-color-border); }
+  h1 { font-size: 14px; margin: 0 0 8px; }
+  h2 { font-size: 12px; margin: 16px 0 4px; }
+  p { margin: 0 0 8px; }
+  ul { margin: 0; padding-left: 16px; }
+  li { margin: 2px 0; overflow-wrap: anywhere; }
+  .quiet { color: var(--figma-color-text-secondary); }
+  label { display: block; margin: 12px 0 4px; font-weight: 600; }
+  input { width: 100%; height: 32px; padding: 0 8px; font: inherit; color: inherit; background: var(--figma-color-bg-secondary); border: 1px solid var(--figma-color-border); border-radius: 6px; }
+  button { height: 32px; padding: 0 12px; font: inherit; font-weight: 600; white-space: nowrap; color: inherit; background: transparent; border: 1px solid var(--figma-color-border); border-radius: 6px; cursor: pointer; }
+  button.primary { color: var(--figma-color-text-onbrand); background: var(--figma-color-bg-brand); border-color: transparent; }
+  a { color: var(--figma-color-text-brand); }
+  :focus-visible { outline: 2px solid var(--figma-color-border-selected); outline-offset: 1px; }
+</style>
+<main id="main" aria-live="polite"><p>Loading…</p></main>
+<footer id="footer"></footer>
+<script>
+  const main = document.getElementById('main'), footer = document.getElementById('footer');
+  const send = (message) => parent.postMessage({ pluginMessage: message }, '*');
+  // Text is always set with textContent, so variable names can never run as HTML.
+  const el = (tag, text, props) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text }, props);
+  const list = (items) => { const ul = el('ul'); ul.append(...items.map((i) => el('li', i))); return ul; };
+  const link = (pr, text) => el('a', text || `Pull request ${pr.number}`, { href: pr.url, target: '_blank', rel: 'noreferrer' });
+  const button = (text, onclick, primary) => el('button', text, { type: 'button', onclick, className: primary ? 'primary' : '' });
+  const check = (text = 'Check again', primary) => button(text, () => send({ type: 'check' }), primary);
+  const changeToken = () => button('Change token', () => send({ type: 'forget-token' }));
+
+  const views = {
+    busy: (m) => [[el('p', m.message)], []],
+    token: (m) => {
+      const input = el('input', undefined, { type: 'password', id: 'token', autocomplete: 'off', placeholder: 'github_pat_…' });
+      const save = () => { if (input.value.trim()) send({ type: 'save-token', token: input.value }); };
+      input.onkeydown = (e) => { if (e.key === 'Enter') save(); };
+      setTimeout(() => input.focus());
+      return [[
+        el('h1', 'Connect to GitHub'),
+        el('p', `Create a fine-grained token for ${m.repo} only, with read and write access to Contents and Pull requests, and an expiry date.`),
+        el('a', 'Create a token on GitHub', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noreferrer' }),
+        el('label', 'GitHub token', { htmlFor: 'token' }), input,
+        el('p', 'It is saved on this computer only. Figma does not encrypt it, so keep its access narrow.', { className: 'quiet' }),
+      ], [button('Save and check', save, true)]];
+    },
+    problems: (m) => [[
+      el('h1', `${m.errors.length} problem${m.errors.length > 1 ? 's' : ''} to fix first`),
+      el('p', 'Nothing was sent. Fix these in Figma, then check again.'), list(m.errors),
+    ], [check('Check again', true)]],
+    review: (m) => {
+      const groups = Object.entries(m.groups).filter(([, items]) => items.length);
+      const intro = m.pr ? el('p', 'This updates the open ') : el('p', 'This opens a new pull request. All checks passed.');
+      if (m.pr) intro.append(link(m.pr), '. All checks passed.');
+      return [[
+        el('h1', groups.length ? 'Review changes' : 'Figma matches the code again'), ...(m.notice ? [el('p', m.notice)] : []), intro,
+        ...groups.flatMap(([title, items]) => [el('h2', `${title} (${items.length})`), list(items)]),
+      ], [changeToken(), check(), button('Send to Code', () => send({ type: 'send' }), true)]];
+    },
+    current: (m) => {
+      const p = el('p', m.pr ? 'These variables are already in the open ' : 'The code already has these variables.');
+      if (m.pr) p.append(link(m.pr), '.');
+      return [[el('h1', 'Nothing to send'), p], [changeToken(), check()]];
+    },
+    sent: (m) => [[el('h1', m.updated ? 'Pull request updated' : 'Pull request opened'), link(m.pr, `Open pull request ${m.pr.number} on GitHub`)], [check()]],
+    error: (m) => [[el('h1', 'Could not finish'), el('p', m.message)], m.final ? [] : [changeToken(), check('Try again', true)]],
+  };
+
+  onmessage = ({ data }) => {
+    const message = data.pluginMessage;
+    if (!message || !views[message.view]) return;
+    const [content, buttons] = views[message.view](message);
+    main.replaceChildren(...content); footer.replaceChildren(...buttons);
+    footer.hidden = !buttons.length; main.scrollTop = 0;
+  };
+  send({ type: 'check' });
+</script>

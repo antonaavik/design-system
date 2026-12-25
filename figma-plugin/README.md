@@ -1,0 +1,22 @@
+# Send to Code
+
+Figma plugin that sends the variables of the Design-System file to GitHub as a pull request. It uses no AI.
+
+## Set up (each person, once)
+
+1. In the project folder: `npm ci`, then `npm run build:plugin`.
+2. In the Figma desktop app, open the Design-System file. Choose **Plugins → Development → Import plugin from manifest…** and pick `figma-plugin/manifest.json`.
+3. Run **Send to Code** and paste a GitHub token. Create it as a fine-grained token for this repository only, with read and write access to **Contents** and **Pull requests**, and an expiry date.
+
+After pulling changes to `core/` or `figma-plugin/`, run `npm run build:plugin` again.
+
+## Plugin ID
+
+`manifest.json` has a made-up ID. To get a real one, create a new plugin in the Figma desktop app and copy the `id` from the manifest it makes. Do this before the team starts using the plugin: saved GitHub tokens belong to the ID, so everyone has to enter theirs again after it changes.
+
+## How it works
+
+- `src/flow.mjs`: read → check the rules → compare with GitHub → review → send
+- `src/github.mjs`: the GitHub calls. It adds commits to an open `figma/variables-…` PR, or opens a new one. It never force-pushes or writes to the main branch.
+- `config.json`: the repository and Figma file it works with
+- `../core/`: rules, token files and change list, shared with the `figma-variables` skill and the GitHub check

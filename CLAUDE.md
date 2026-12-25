@@ -1,6 +1,6 @@
 # Design System
 
-One design system shared by several brands, each with several themes. The current ones are listed in `.claude/skills/figma-variables/rules.json`; the brands there are examples, not final. It is designed in Figma and brought into code from there.
+One design system shared by several brands, each with several themes. The current ones are listed in `core/rules.json`; the brands there are examples, not final. It is designed in Figma and brought into code from there.
 
 ## Figma source
 
@@ -22,8 +22,13 @@ One design system shared by several brands, each with several themes. The curren
 Ask the user before generating code that depends on these:
 
 - Target platform (React, plain CSS, iOS or other)
-- Code token format and folder structure
 
-## Planned, not built
+## From Figma to code
 
-A Figma plugin with a "Send to Code" button. Variables: a script opens a GitHub PR, with no AI. Components: it creates a GitHub issue with the `agent` label, and an agent implements it.
+1. The "Send to Code" plugin (`figma-plugin/`) checks the variables and opens or updates a GitHub PR. No AI.
+2. The PR changes `tokens/`, in the Design Tokens format (2025.10). Only the plugin writes there. Never edit those files by hand, or create them yourself.
+3. `npm run build:css` turns `tokens/` into `dist/tokens.css`. Components use only the Semantic and Layout names, such as `--accent-default`.
+
+`core/` holds the rules and conversions shared by the plugin, the `figma-variables` skill and the GitHub check. It must not use Node APIs, because the plugin bundles it. After changing it, run `npm test` and `npm run build:plugin`.
+
+Planned, not built: for components, the plugin creates a GitHub issue with the `agent` label, and an agent implements it.

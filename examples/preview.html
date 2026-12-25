@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-brand="insurance" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Token preview</title>
+<link rel="stylesheet" href="../dist/tokens.css">
+<style>
+  body { margin: 0; padding: var(--gap-sections); font: 16px/1.5 system-ui, sans-serif; background: var(--bg-canvas); color: var(--text-default); }
+  main { max-width: 480px; margin: auto; display: grid; gap: var(--gap-sections); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--gap-items); }
+  .card { display: grid; gap: var(--gap-items); padding: var(--padding-card); background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-card); }
+  h1, p { margin: 0; } h1 { font-size: 20px; }
+  .muted { color: var(--text-muted); }
+  button, select { min-height: var(--size-touch-min); padding: 0 var(--padding-control); font: inherit; border-radius: var(--radius-control); }
+  select { background: var(--bg-surface); color: inherit; border: 1px solid var(--border-strong); }
+  button { border: 0; color: var(--text-on-solid); background: var(--accent-default); }
+  button:hover { background: var(--accent-hover); } button:active { background: var(--accent-pressed); }
+  button.danger { background: var(--danger-solid); } button.danger:hover { background: var(--danger-solid-hover); }
+  :focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+  .status { padding: var(--gap-items) var(--padding-control); border-radius: var(--radius-control); }
+</style>
+<main>
+  <div class="row">
+    <label>Brand <select data-sets="brand"><option value="insurance">Insurance</option><option value="budgeting">Budgeting</option></select></label>
+    <label>Theme <select data-sets="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </div>
+  <section class="card">
+    <h1>Card title</h1>
+    <p class="muted">Every colour, gap and corner here comes from the tokens.</p>
+    <div class="row"><button>Continue</button><button class="danger">Delete</button></div>
+  </section>
+  <p class="status" style="background: var(--success-bg); color: var(--success-text)">✓ Saved</p>
+  <p class="status" style="background: var(--warning-bg); color: var(--warning-text)">⚠ Check the details</p>
+  <p class="status" style="background: var(--danger-bg); color: var(--danger-text)">✕ Payment failed</p>
+  <p class="status" style="background: var(--info-bg); color: var(--info-text)">ℹ New statement</p>
+</main>
+<script>
+  for (const s of document.querySelectorAll('select')) s.onchange = () => { document.documentElement.dataset[s.dataset.sets] = s.value; };
+</script>
+</html>

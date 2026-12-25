@@ -1,8 +1,8 @@
 {
   "collections": {
     "Primitives": { "modes": ["Default"], "pointsTo": null, "types": ["COLOR", "FLOAT"], "hidden": true },
-    "Brand": { "note": "Example brands, not final names. Replace them here and in Figma when the real brands are known.", "modes": ["Insurance", "Budgeting"], "pointsTo": "Primitives", "types": ["COLOR", "FLOAT"], "hidden": true },
-    "Semantic": { "modes": ["Light", "Dark"], "pointsTo": "Brand", "types": ["COLOR"], "hidden": false },
+    "Brand": { "note": "Example brands, not final names. Replace them here and in Figma when the real brands are known.", "modifier": "brand", "modes": ["Insurance", "Budgeting"], "pointsTo": "Primitives", "types": ["COLOR", "FLOAT"], "hidden": true },
+    "Semantic": { "modifier": "theme", "modes": ["Light", "Dark"], "pointsTo": "Brand", "types": ["COLOR"], "hidden": false },
     "Layout": { "modes": ["Default"], "pointsTo": "Brand", "types": ["FLOAT"], "hidden": false }
   },
   "purposeNamed": ["Semantic", "Layout"],

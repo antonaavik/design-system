@@ -46,4 +46,8 @@ Renaming or deleting collections, removing or renaming modes, and publishing the
 
 ## After changing the scripts or rules
 
-`node --test tests/*.test.mjs` from this skill's folder.
+The rules and checks are in `core/` at the project root, shared with the Figma plugin and the GitHub check. Run `npm test`, then `npm run build:plugin`.
+
+## Sending to code
+
+This skill only changes Figma. To bring changes into code, the user runs the "Send to Code" plugin in Figma. Claude cannot run it. Never write `tokens/` directly.

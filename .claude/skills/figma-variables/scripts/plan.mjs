@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, rmSync, writeFileSync, mkdirSync } from 'nod
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { LAYERS, hash, index, parseAlias, readJson } from './lib.mjs';
-import { verify } from './verify.mjs';
+import { verify } from '../../../../core/verify.mjs';
 
 const MAX_CHARS = 40000; // use_figma accepts 50,000
 const template = readFileSync(new URL('./figma/write.js', import.meta.url), 'utf8');
