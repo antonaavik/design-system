@@ -24,6 +24,42 @@
             ]
           }
         }
+      },
+      "control-y": {
+        "$type": "dimension",
+        "$value": "{brand.space.sm}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:20:2",
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "control-sm": {
+        "$type": "dimension",
+        "$value": "{brand.space.sm}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:25:10",
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "control-sm-y": {
+        "$type": "dimension",
+        "$value": "{brand.space.xs}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:25:11",
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
       }
     },
     "gap": {
@@ -76,6 +112,18 @@
             ]
           }
         }
+      },
+      "control-sm": {
+        "$type": "dimension",
+        "$value": "{brand.radius.sm}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:25:12",
+            "scopes": [
+              "CORNER_RADIUS"
+            ]
+          }
+        }
       }
     },
     "size": {
@@ -87,6 +135,70 @@
             "variableId": "VariableID:7:163",
             "scopes": [
               "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "control-sm": {
+        "$type": "dimension",
+        "$value": "{brand.size.control-sm}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:25:7",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    },
+    "font-size": {
+      "control": {
+        "$type": "dimension",
+        "$value": "{brand.font-size.md}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:16:5",
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      },
+      "control-sm": {
+        "$type": "dimension",
+        "$value": "{brand.font-size.sm}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:25:8",
+            "scopes": [
+              "FONT_SIZE"
+            ]
+          }
+        }
+      }
+    },
+    "line-height": {
+      "control": {
+        "$type": "dimension",
+        "$value": "{brand.line-height.md}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:16:6",
+            "scopes": [
+              "LINE_HEIGHT"
+            ]
+          }
+        }
+      },
+      "control-sm": {
+        "$type": "dimension",
+        "$value": "{brand.line-height.sm}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:25:9",
+            "scopes": [
+              "LINE_HEIGHT"
             ]
           }
         }

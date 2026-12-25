@@ -31,7 +31,7 @@
   --primitives-blue-300: #93c5fd;
   --primitives-blue-400: #60a5fa;
   --primitives-blue-500: #3b82f6;
-  --primitives-blue-600: #1f5ae0;
+  --primitives-blue-600: #2563eb;
   --primitives-blue-700: #1d4ed8;
   --primitives-blue-800: #1e40af;
   --primitives-blue-900: #1e3a8a;
@@ -62,7 +62,9 @@
   --primitives-size-4: 4px;
   --primitives-size-8: 8px;
   --primitives-size-12: 12px;
+  --primitives-size-14: 14px;
   --primitives-size-16: 16px;
+  --primitives-size-20: 20px;
   --primitives-size-24: 24px;
   --primitives-size-32: 32px;
   --primitives-size-44: 44px;
@@ -128,6 +130,11 @@
   --brand-radius-lg: var(--primitives-radius-20);
   --brand-radius-full: var(--primitives-radius-999);
   --brand-size-touch-min: var(--primitives-size-44);
+  --brand-size-control-sm: var(--primitives-size-32);
+  --brand-font-size-md: var(--primitives-size-16);
+  --brand-font-size-sm: var(--primitives-size-14);
+  --brand-line-height-md: var(--primitives-size-24);
+  --brand-line-height-sm: var(--primitives-size-20);
 }
 
 /* Brand: Budgeting */
@@ -183,6 +190,11 @@
   --brand-radius-lg: var(--primitives-radius-10);
   --brand-radius-full: var(--primitives-radius-999);
   --brand-size-touch-min: var(--primitives-size-44);
+  --brand-size-control-sm: var(--primitives-size-32);
+  --brand-font-size-md: var(--primitives-size-16);
+  --brand-font-size-sm: var(--primitives-size-14);
+  --brand-line-height-md: var(--primitives-size-24);
+  --brand-line-height-sm: var(--primitives-size-20);
 }
 
 /* Semantic: Light */
@@ -193,6 +205,7 @@
   --bg-hover: var(--brand-neutral-100);
   --bg-disabled: var(--brand-neutral-100);
   --bg-overlay: var(--brand-overlay-default);
+  --bg-pressed: var(--brand-neutral-200);
   --text-default: var(--brand-neutral-900);
   --text-muted: var(--brand-neutral-600);
   --text-disabled: var(--brand-neutral-400);
@@ -226,6 +239,7 @@
   --bg-hover: var(--brand-neutral-700);
   --bg-disabled: var(--brand-neutral-700);
   --bg-overlay: var(--brand-overlay-default);
+  --bg-pressed: var(--brand-neutral-600);
   --text-default: var(--brand-neutral-50);
   --text-muted: var(--brand-neutral-300);
   --text-disabled: var(--brand-neutral-500);
@@ -255,9 +269,18 @@
 [data-brand] {
   --padding-control: var(--brand-space-md);
   --padding-card: var(--brand-space-lg);
+  --padding-control-y: var(--brand-space-sm);
+  --padding-control-sm: var(--brand-space-sm);
+  --padding-control-sm-y: var(--brand-space-xs);
   --gap-items: var(--brand-space-sm);
   --gap-sections: var(--brand-space-xl);
   --radius-control: var(--brand-radius-md);
   --radius-card: var(--brand-radius-lg);
+  --radius-control-sm: var(--brand-radius-sm);
   --size-touch-min: var(--brand-size-touch-min);
+  --size-control-sm: var(--brand-size-control-sm);
+  --font-size-control: var(--brand-font-size-md);
+  --font-size-control-sm: var(--brand-font-size-sm);
+  --line-height-control: var(--brand-line-height-md);
+  --line-height-control-sm: var(--brand-line-height-sm);
 }
