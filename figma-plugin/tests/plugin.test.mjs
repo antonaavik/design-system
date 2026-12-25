@@ -81,7 +81,7 @@ test('first send opens a PR, and checking alone writes nothing', async () => {
   const { gh, act } = await setup();
   const review = await act('check');
   assert.equal(review.view, 'review');
-  assert.equal(review.groups.Added.length, 158);
+  assert.equal(review.groups.Added.length, 159);
   assert.equal(gh.writes, 0);
   const sent = await act('send');
   assert.deepEqual([sent.view, sent.updated], ['sent', false]);

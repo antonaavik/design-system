@@ -7,9 +7,11 @@
   },
   "purposeNamed": ["Semantic", "Layout"],
   "appearanceWords": ["green", "blue", "red", "amber", "yellow", "orange", "purple", "pink", "teal", "gray", "grey", "black", "white", "light", "dark"],
+  "remGroups": ["font-size", "line-height"],
   "touchTarget": { "variable": "size/touch-min", "min": 44 },
   "contrast": [
     { "min": 4.5, "text": ["text/default", "text/muted", "text/accent"], "on": ["bg/canvas", "bg/surface", "bg/raised", "bg/hover"] },
+    { "min": 4.5, "text": ["text/default"], "on": ["bg/pressed"] },
     { "min": 4.5, "text": ["text/default", "text/accent"], "on": ["accent/subtle"] },
     { "min": 4.5, "text": ["text/on-solid"], "on": ["accent/default", "accent/hover", "accent/pressed", "danger/solid", "danger/solid-hover", "danger/solid-pressed"] },
     { "min": 4.5, "text": ["success/text"], "on": ["success/bg", "bg/canvas", "bg/surface", "bg/raised"] },

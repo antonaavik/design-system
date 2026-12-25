@@ -55,6 +55,22 @@ test('CSS keeps the links between layers', () => {
   for (const [, used] of css.matchAll(/var\((--[\w-]+)\)/g)) assert.ok(defined.has(used), used);
 });
 
+test('text sizes are in rem and spacing stays in px', () => {
+  const doc = fixture();
+  const add = (collection, name, value) => { const c = doc.collections.find((x) => x.name === collection); c.variables.push({ id: `t-${collection}-${name}`, name, type: 'FLOAT', scopes: [], description: '', values: Object.fromEntries(c.modes.map((m) => [m, value])) }); };
+  add('Primitives', 'size/14', 14);
+  add('Brand', 'font-size/sm', '{Primitives.size/14}');
+  add('Brand', 'line-height/md', '{Primitives.size/24}');
+  add('Layout', 'font-size/control-sm', '{Brand.font-size/sm}');
+  const css = toCss(doc);
+  assert.match(css, /--brand-font-size-sm: 0\.875rem;/);
+  assert.match(css, /--brand-line-height-md: 1\.5rem;/);
+  assert.match(css, /--font-size-control-sm: var\(--brand-font-size-sm\);/);
+  assert.match(css, /--primitives-size-14: 14px;/);
+  assert.match(css, /--brand-space-lg: var\(--primitives-size-24\);/);
+  assert.equal(css.match(/rem;/g).length, 4);
+});
+
 test('the CSS can be rebuilt exactly from the token files', () => {
   const doc = fixture();
   // Figma lists new variables last, while JSON sorts number-like names.
@@ -81,7 +97,7 @@ test('changes are matched by ID', () => {
   assert.deepEqual([c.added.length, c.renamed.length, c.changed.length, c.deleted.length], [1, 11, 2, 1]);
   assert.deepEqual(lines(c).Changed, ['Primitives.blue/600: #2563eb → #1d5fe0', 'Brand.space/md (Budgeting): Primitives.size/12 → Primitives.size/8']);
   assert.equal(count(changes(before, fixture())), 0);
-  assert.equal(changes(null, before).added.length, 158);
+  assert.equal(changes(null, before).added.length, 159);
 });
 
 test('the PR text stays within the GitHub limit', () => {
@@ -89,5 +105,5 @@ test('the PR text stays within the GitHub limit', () => {
   for (let i = 0; i < 2000; i++) doc.collections[0].variables.push({ id: `n${i}`, name: `size/extra-${i}`, type: 'FLOAT', scopes: [], description: '', values: { Default: i } });
   const text = markdown(changes(null, doc));
   assert.ok(text.length < 65536);
-  assert.match(text, /and 1858 more/);
+  assert.match(text, /and 1859 more/);
 });

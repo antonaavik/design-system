@@ -1226,6 +1226,19 @@
           }
         },
         {
+          "name": "bg/pressed",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "",
+          "values": {
+            "Light": "{Brand.neutral/200}",
+            "Dark": "{Brand.neutral/600}"
+          }
+        },
+        {
           "name": "bg/disabled",
           "type": "COLOR",
           "scopes": [

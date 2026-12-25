@@ -131,10 +131,10 @@
   --brand-radius-full: var(--primitives-radius-999);
   --brand-size-touch-min: var(--primitives-size-44);
   --brand-size-control-sm: var(--primitives-size-32);
-  --brand-font-size-md: var(--primitives-size-16);
-  --brand-font-size-sm: var(--primitives-size-14);
-  --brand-line-height-md: var(--primitives-size-24);
-  --brand-line-height-sm: var(--primitives-size-20);
+  --brand-font-size-md: 1rem;
+  --brand-font-size-sm: 0.875rem;
+  --brand-line-height-md: 1.5rem;
+  --brand-line-height-sm: 1.25rem;
 }
 
 /* Brand: Budgeting */
@@ -191,10 +191,10 @@
   --brand-radius-full: var(--primitives-radius-999);
   --brand-size-touch-min: var(--primitives-size-44);
   --brand-size-control-sm: var(--primitives-size-32);
-  --brand-font-size-md: var(--primitives-size-16);
-  --brand-font-size-sm: var(--primitives-size-14);
-  --brand-line-height-md: var(--primitives-size-24);
-  --brand-line-height-sm: var(--primitives-size-20);
+  --brand-font-size-md: 1rem;
+  --brand-font-size-sm: 0.875rem;
+  --brand-line-height-md: 1.5rem;
+  --brand-line-height-sm: 1.25rem;
 }
 
 /* Semantic: Light */
