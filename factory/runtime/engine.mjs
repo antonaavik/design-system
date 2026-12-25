@@ -18,8 +18,8 @@ export async function runJob({ factory, modules, runAgent, run, job, report = ()
     if (isBuild) notes = out.notes ?? [];
     if (out.session) sessions[name] = out.session;
     log.push({ stage: name, ...out });
-    report({ stage: name, state: 'end', ...out });
     const edge = stage.to.find((e) => !e.when || e.when === out.result);
+    report({ stage: name, state: 'end', ...out, next: edge?.stage });
     if (!edge) return { finished: false, reason: `${name}: ${out.result}. ${out.summary}`, problems: out.problems ?? out.notes ?? [], log };
     // What a check found goes to the next build.
     problems = out.problems ?? (stage.module || isBuild ? [] : (out.notes ?? []));

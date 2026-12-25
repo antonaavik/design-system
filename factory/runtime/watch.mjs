@@ -28,16 +28,16 @@ export async function look({ find, check, seen, build, say }) {
   for (const issue of await find()) {
     if (await seen.has(issue)) continue;
     try { check(issue); } catch (e) { say(`Skipped: ${e.message}`); await seen.add(issue); continue; }
-    say(`\nIssue ${issue.number}: ${issue.title}`);
-    await build(issue.number);
+    await build(issue.number, issue.title);
     await seen.add(issue); // after the build, so one stopped with Ctrl+C starts again next time
     return true;
   }
   return false;
 }
 
-export async function watch({ seconds, wait, say, ...rest }) {
+export async function watch({ seconds, wait, say, idle = () => {}, ...rest }) {
   let trouble = '';
+  idle();
   for (;;) {
     let found = false;
     try {
@@ -48,7 +48,7 @@ export async function watch({ seconds, wait, say, ...rest }) {
       if (e.message !== trouble) say(`Could not look for issues, trying again: ${e.message}`);
       trouble = e.message;
     }
-    if (found) say('\nWaiting for the next issue...');
+    if (found) idle();
     else await wait(seconds * 1000);
   }
 }

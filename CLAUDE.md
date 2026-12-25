@@ -77,6 +77,7 @@ components/button/
 - After 4 build rounds, or when the builder has a question, the run stops and sends nothing. To answer a question, change the spec or component in Figma, send it again and rerun.
 - It reads `main` on GitHub, so push changes to the setup or `CLAUDE.md` before running it.
 - Runs are kept in `~/.design-system-factory/`.
+- `factory/runtime/display/` only shows what happens. `npm run factory -- --demo` shows the picture without agents or GitHub, and `--plain` prints simple lines instead.
 - An issue is built once, and again only when its text changes. To retry a failed one, give its number.
 - Not built yet: changing a pull request after review comments.
 
