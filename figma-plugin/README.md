@@ -8,6 +8,8 @@ Figma plugin that sends the variables of the Design-System file to GitHub as a p
 2. In the Figma desktop app, open the Design-System file. Choose **Plugins → Development → Import plugin from manifest…** and pick `figma-plugin/manifest.json`.
 3. Run **Send to Code** and paste a GitHub token. Create it as a fine-grained token for this repository only, with read and write access to **Contents** and **Pull requests**, and an expiry date.
 
+The first run adds a **Send to Code** button to the file. From then on, find it in the properties panel on the right when nothing is selected.
+
 After pulling changes to `core/` or `figma-plugin/`, run `npm run build:plugin` again.
 
 ## Plugin ID

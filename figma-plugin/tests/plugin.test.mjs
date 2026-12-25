@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { addButton } from '../src/button.mjs';
 import { createFlow } from '../src/flow.mjs';
 import { readVariables } from '../../core/read-figma.mjs';
 import { mockFigma } from '../../core/tests/mock-figma.mjs';
@@ -187,4 +188,19 @@ test('refuses to run in another file', async () => {
   figma.fileKey = 'OTHER';
   assert.match((await act('check')).message, /only works in the Design-System file/);
   assert.equal(gh.writes, 0);
+});
+
+test('adds the button once, only in the right file, and survives missing edit access', () => {
+  let data = {}, sets = 0;
+  const root = { getRelaunchData: () => data, setRelaunchData: (d) => { data = d; sets++; } };
+  addButton({ root, fileKey: 'OTHER' }, config);
+  assert.equal(sets, 0);
+  addButton({ root, fileKey: 'KEY' }, config);
+  addButton({ root, fileKey: 'KEY' }, config);
+  assert.equal(sets, 1);
+  const manifest = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.keys(data), manifest.relaunchButtons.map((b) => b.command));
+  root.getRelaunchData = () => ({});
+  root.setRelaunchData = () => { throw new Error('read-only'); };
+  addButton({ root, fileKey: 'KEY' }, config);
 });
