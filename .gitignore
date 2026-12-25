@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code personal settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Working files of the figma-variables skill, recreated on every read
+/figma/

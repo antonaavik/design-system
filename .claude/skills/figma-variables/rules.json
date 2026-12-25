@@ -1,0 +1,22 @@
+{
+  "collections": {
+    "Primitives": { "modes": ["Default"], "pointsTo": null, "types": ["COLOR", "FLOAT"], "hidden": true },
+    "Brand": { "note": "Example brands, not final names. Replace them here and in Figma when the real brands are known.", "modes": ["Insurance", "Budgeting"], "pointsTo": "Primitives", "types": ["COLOR", "FLOAT"], "hidden": true },
+    "Semantic": { "modes": ["Light", "Dark"], "pointsTo": "Brand", "types": ["COLOR"], "hidden": false },
+    "Layout": { "modes": ["Default"], "pointsTo": "Brand", "types": ["FLOAT"], "hidden": false }
+  },
+  "purposeNamed": ["Semantic", "Layout"],
+  "appearanceWords": ["green", "blue", "red", "amber", "yellow", "orange", "purple", "pink", "teal", "gray", "grey", "black", "white", "light", "dark"],
+  "touchTarget": { "variable": "size/touch-min", "min": 44 },
+  "contrast": [
+    { "min": 4.5, "text": ["text/default", "text/muted", "text/accent"], "on": ["bg/canvas", "bg/surface", "bg/raised", "bg/hover"] },
+    { "min": 4.5, "text": ["text/default", "text/accent"], "on": ["accent/subtle"] },
+    { "min": 4.5, "text": ["text/on-solid"], "on": ["accent/default", "accent/hover", "accent/pressed", "danger/solid", "danger/solid-hover", "danger/solid-pressed"] },
+    { "min": 4.5, "text": ["success/text"], "on": ["success/bg", "bg/canvas", "bg/surface", "bg/raised"] },
+    { "min": 4.5, "text": ["warning/text"], "on": ["warning/bg", "bg/canvas", "bg/surface", "bg/raised"] },
+    { "min": 4.5, "text": ["danger/text"], "on": ["danger/bg", "bg/canvas", "bg/surface", "bg/raised"] },
+    { "min": 4.5, "text": ["info/text"], "on": ["info/bg", "bg/canvas", "bg/surface", "bg/raised"] },
+    { "min": 3, "text": ["border/strong", "border/focus"], "on": ["bg/canvas", "bg/surface", "bg/raised"] }
+  ],
+  "contrastExempt": ["text/disabled"]
+}
