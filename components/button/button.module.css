@@ -1,0 +1,120 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  border: none;
+  background-color: transparent;
+  font-family: 'Inter Variable', Inter, sans-serif;
+  font-weight: 600;
+}
+
+/* The outline lies on top of the Button, so it adds no width. High contrast mode gives the transparent one a colour. */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  border-radius: inherit;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.medium {
+  min-block-size: var(--size-touch-min);
+  padding: var(--padding-control-y) var(--padding-control);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+}
+
+.small {
+  min-block-size: var(--size-control-sm);
+  padding: var(--padding-control-sm-y) var(--padding-control-sm);
+  border-radius: var(--radius-control-sm);
+  font-size: var(--font-size-control-sm);
+  line-height: var(--line-height-control-sm);
+}
+
+/* On touch screens, the area that reacts to a tap is higher than the Button looks. */
+@media (any-pointer: coarse) {
+  .small::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 0;
+    block-size: var(--size-touch-min);
+    min-block-size: 100%;
+    transform: translateY(-50%);
+  }
+}
+
+.primary {
+  background-color: var(--accent-default);
+  color: var(--text-on-solid);
+}
+
+.secondary {
+  color: var(--text-default);
+}
+
+.secondary:enabled::before {
+  border-color: var(--border-strong);
+}
+
+.tertiary {
+  color: var(--text-default);
+}
+
+.destructive {
+  background-color: var(--danger-solid);
+  color: var(--text-on-solid);
+}
+
+.button:disabled {
+  background-color: var(--bg-disabled);
+  color: var(--text-disabled);
+}
+
+.tertiary:disabled {
+  background-color: transparent;
+}
+
+@media (hover: hover) {
+  .primary:enabled:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .secondary:enabled:hover,
+  .tertiary:enabled:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .destructive:enabled:hover {
+    background-color: var(--danger-solid-hover);
+  }
+}
+
+.primary:enabled:active {
+  background-color: var(--accent-pressed);
+}
+
+.secondary:enabled:active,
+.tertiary:enabled:active {
+  background-color: var(--bg-pressed);
+}
+
+.destructive:enabled:active {
+  background-color: var(--danger-solid-pressed);
+}
