@@ -6,10 +6,12 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "test": "node --test core/tests/*.test.mjs figma-plugin/tests/*.test.mjs .claude/skills/figma-variables/tests/*.test.mjs",
-    "check:tokens": "node scripts/check-tokens.mjs",
-    "build": "npm run build:css && npm run build:plugin",
-    "build:css": "node scripts/build-css.mjs",
+    "test": "npm run test:variables && npm run test:plugin && npm run test:skill",
+    "test:variables": "node --test variables/tests/*.test.mjs",
+    "test:plugin": "node --test figma-plugin/tests/*.test.mjs",
+    "test:skill": "node --test .claude/skills/figma-variables/tests/*.test.mjs",
+    "check:tokens": "node variables/scripts/check-tokens.mjs",
+    "build:css": "node variables/scripts/build-css.mjs",
     "build:plugin": "node figma-plugin/build.mjs"
   },
   "devDependencies": {

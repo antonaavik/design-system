@@ -1,0 +1,30 @@
+# Tests the scripts Claude uses to read and change variables in Figma.
+name: Figma variables skill
+on:
+  pull_request:
+    paths:
+      - .claude/skills/figma-variables/**
+      - variables/**
+      - .github/workflows/figma-variables-skill.yml
+      - package.json
+      - package-lock.json
+  push:
+    branches: [main]
+    paths:
+      - .claude/skills/figma-variables/**
+      - variables/**
+      - .github/workflows/figma-variables-skill.yml
+      - package.json
+      - package-lock.json
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Test skill scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run test:skill

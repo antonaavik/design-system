@@ -1,0 +1,33 @@
+# Tests and builds the Send to Code plugin.
+name: Figma plugin
+on:
+  pull_request:
+    paths:
+      - figma-plugin/**
+      - variables/**
+      - .github/workflows/figma-plugin.yml
+      - package.json
+      - package-lock.json
+  push:
+    branches: [main]
+    paths:
+      - figma-plugin/**
+      - variables/**
+      - .github/workflows/figma-plugin.yml
+      - package.json
+      - package-lock.json
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Test and build plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:plugin
+      - run: npm run build:plugin

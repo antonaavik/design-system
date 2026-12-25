@@ -46,7 +46,7 @@ Renaming or deleting collections, removing or renaming modes, and publishing the
 
 ## After changing the scripts or rules
 
-The rules and checks are in `core/` at the project root, shared with the Figma plugin and the GitHub check. Run `npm test`, then `npm run build:plugin`.
+The rules and checks are in `variables/` at the project root, shared with the Figma plugin and the Tokens check on GitHub. Run `npm test`, then `npm run build:plugin`.
 
 ## Sending to code
 

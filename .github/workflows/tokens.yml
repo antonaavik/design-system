@@ -1,0 +1,33 @@
+# Checks what the Figma plugin sends: the variable rules, and that the CSS matches the tokens.
+name: Tokens
+on:
+  pull_request:
+    paths:
+      - tokens/**
+      - css/**
+      - variables/**
+      - .github/workflows/tokens.yml
+      - package.json
+      - package-lock.json
+  push:
+    branches: [main]
+    paths:
+      - tokens/**
+      - css/**
+      - variables/**
+      - .github/workflows/tokens.yml
+      - package.json
+      - package-lock.json
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Check tokens and CSS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run check:tokens
+      - run: npm run test:variables

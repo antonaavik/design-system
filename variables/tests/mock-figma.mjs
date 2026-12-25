@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { parseAlias } from '../lib.mjs';
+
 // A small stand-in for the parts of the Figma Plugin API the scripts use.
 export function mockFigma({ maxModes = 4 } = {}) {
   let n = 0;
@@ -44,4 +47,31 @@ export function mockFigma({ maxModes = 4 } = {}) {
       createVariableAlias: (v) => ({ type: 'VARIABLE_ALIAS', id: v.id }),
     },
   };
+}
+
+// Simulated Figma that already contains the variables from fixture.json.
+export function filledFigma() {
+  const figma = mockFigma();
+  const { collections } = JSON.parse(readFileSync(new URL('./fixture.json', import.meta.url), 'utf8'));
+  const made = new Map();
+  for (const c of collections) {
+    const col = figma.variables.createVariableCollection(c.name);
+    col.renameMode(col.modes[0].modeId, c.modes[0]);
+    c.modes.slice(1).forEach((m) => col.addMode(m));
+    for (const v of c.variables) {
+      const variable = figma.variables.createVariable(v.name, col, v.type);
+      variable.scopes = v.scopes;
+      for (const m of col.modes) variable.setValueForMode(m.modeId, toFigma(v.values[m.name]));
+      made.set(`${c.name}.${v.name}`, variable);
+    }
+  }
+  return figma;
+
+  function toFigma(value) {
+    const alias = parseAlias(value);
+    if (alias) return figma.variables.createVariableAlias(made.get(`${alias.collection}.${alias.name}`));
+    if (typeof value === 'number') return value;
+    const [r, g, b, a = 1] = value.match(/[0-9a-f]{2}/gi).map((h) => parseInt(h, 16) / 255);
+    return { r, g, b, a };
+  }
 }

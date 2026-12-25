@@ -2,21 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { addButton } from '../src/button.mjs';
-import { createFlow } from '../src/flow.mjs';
-import { readVariables } from '../../core/read-figma.mjs';
-import { mockFigma } from '../../core/tests/mock-figma.mjs';
-import { merge } from '../../.claude/skills/figma-variables/scripts/merge.mjs';
-import { diff, scripts } from '../../.claude/skills/figma-variables/scripts/plan.mjs';
+import { createFlow } from '../src/variables/flow.mjs';
+import { filledFigma } from '../../variables/tests/mock-figma.mjs';
 
 const config = { owner: 'me', repo: 'ds', base: 'main', fileKey: 'KEY' };
-const AsyncFunction = (async () => {}).constructor;
-const run = (code, figma) => new AsyncFunction('figma', code)(figma);
-
-// Figma with the planned variables in it, created by the skill's own write script.
-async function filledFigma() {
-  const figma = mockFigma();
-  const draft = JSON.parse(readFileSync(new URL('../../core/tests/fixture.json', import.meta.url), 'utf8'));
-  for (const s of scripts(diff({ collections: [] }, draft))) await run(s, figma);
+// Figma with the planned variables in it, and what the plugin itself needs.
+function pluginFigma() {
+  const figma = filledFigma();
   const store = {};
   figma.root.name = 'Design System';
   figma.fileKey = 'KEY';
@@ -68,7 +60,7 @@ function mockGitHub() {
 }
 
 async function setup({ token = 'good' } = {}) {
-  const figma = await filledFigma(), gh = mockGitHub(), posts = [];
+  const figma = pluginFigma(), gh = mockGitHub(), posts = [];
   if (token) figma.store['github-token'] = token;
   const handle = createFlow({ figma, fetch: gh.fetch, config, post: (m) => posts.push(m) });
   const act = async (type, extra) => { await handle({ type, ...extra }); return posts.at(-1); };
@@ -76,12 +68,6 @@ async function setup({ token = 'good' } = {}) {
   return { figma, gh, posts, act, set };
 }
 const RED = { r: 1, g: 0, b: 0, a: 1 }, NAVY = { r: 0, g: 0.2, b: 0.6, a: 1 };
-
-test('the plugin reads the same variables as the skill', async () => {
-  const figma = await filledFigma();
-  const source = readFileSync(new URL('../../.claude/skills/figma-variables/scripts/figma/read.js', import.meta.url), 'utf8').replace('PAGE_CHARS = 12000', 'PAGE_CHARS = 1e9');
-  assert.deepEqual(await readVariables(figma), merge([JSON.parse(JSON.stringify(await run(source, figma)))]));
-});
 
 test('asks for a token first, then saves it trimmed', async () => {
   const { figma, act } = await setup({ token: null });

@@ -10,7 +10,7 @@ Figma plugin that sends the variables of the Design-System file to GitHub as a p
 
 The first run adds a **Send to Code** button to the file. From then on, find it in the properties panel on the right when nothing is selected.
 
-After pulling changes to `core/` or `figma-plugin/`, run `npm run build:plugin` again.
+After pulling changes to `variables/` or `figma-plugin/`, run `npm run build:plugin` again.
 
 ## Plugin ID
 
@@ -18,7 +18,8 @@ After pulling changes to `core/` or `figma-plugin/`, run `npm run build:plugin` 
 
 ## How it works
 
-- `src/flow.mjs`: read → check the rules → compare with GitHub → review → send
-- `src/github.mjs`: the GitHub calls. It adds commits to an open `figma/variables-…` PR, or opens a new one. It never force-pushes or writes to the main branch.
+- `src/variables/flow.mjs`: read → check the rules → compare with GitHub → review → send
+- `src/variables/pull-request.mjs`: the PR for variables. It adds commits to an open `figma/variables-…` PR, or opens a new one. It never force-pushes or writes to the main branch.
+- `src/shared/github-api.mjs`: calls GitHub and explains errors, for any feature
 - `config.json`: the repository and Figma file it works with
-- `../core/`: rules, token files, CSS and change list, shared with the `figma-variables` skill and the GitHub check
+- `../variables/`: rules, token files, CSS and change list, shared with the `figma-variables` skill and the Tokens check on GitHub

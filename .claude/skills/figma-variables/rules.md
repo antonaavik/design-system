@@ -1,8 +1,8 @@
 # Variable rules
 
-This file explains the structure. `core/rules.json` holds what may change: current mode names, contrast pairs and limits. Do not repeat those here.
+This file explains the structure. `variables/rules.json` holds what may change: current mode names, contrast pairs and limits. Do not repeat those here.
 
-## Checked by `core/verify.mjs`
+## Checked by `variables/verify.mjs`
 
 1. Semantic and Layout point to Brand, and Brand points to Primitives. No exceptions.
 2. Only Primitives hold raw values.
@@ -10,7 +10,7 @@ This file explains the structure. `core/rules.json` holds what may change: curre
 4. Every variable has a value in every mode.
 5. Names are lowercase `group/name` with hyphens. Semantic and Layout names describe purpose, not appearance: `accent/default`, not `green/button`.
 6. Primitives and Brand have no scopes, which hides them from Figma's pickers. Semantic and Layout have specific scopes, never `ALL_SCOPES`.
-7. Contrast pairs in `core/rules.json` reach 4.5:1 for text and 3:1 for focus rings and input borders, in every brand and theme. Disabled text is exempt. A new text colour needs a pair.
+7. Contrast pairs in `variables/rules.json` reach 4.5:1 for text and 3:1 for focus rings and input borders, in every brand and theme. Disabled text is exempt. A new text colour needs a pair.
 8. The minimum touch size is met in every brand.
 
 ## Needs judgement

@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { isOutput } from '../core/output.mjs';
+import { isOutput } from '../output.mjs';
 
 // { "tokens/brand/insurance.json": "file text", "css/tokens.css": "..." }
 export function readOutputFiles(root) {

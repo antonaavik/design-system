@@ -1,9 +1,9 @@
 // What happens behind the buttons. Kept apart from main.mjs so it can be tested without Figma.
-import { readVariables } from '../../core/read-figma.mjs';
-import { verify } from '../../core/verify.mjs';
-import { makeOutput, readOutput } from '../../core/output.mjs';
-import { changes, count, lines, markdown } from '../../core/changes.mjs';
-import { github } from './github.mjs';
+import { readVariables } from '../../../variables/read-figma.mjs';
+import { verify } from '../../../variables/verify.mjs';
+import { makeOutput, readOutput } from '../../../variables/output.mjs';
+import { changes, count, lines, markdown } from '../../../variables/changes.mjs';
+import { variablesPullRequest } from './pull-request.mjs';
 
 const TOKEN = 'github-token';
 const same = (a, b) => Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => a[k] === b[k]);
@@ -16,7 +16,7 @@ export function createFlow({ figma, fetch, config, post }) {
     const { errors } = verify(doc);
     if (errors.length) return { errors };
     const files = makeOutput(doc); // throws if two variables would get the same CSS name
-    const client = github({ fetch, token, ...config });
+    const client = variablesPullRequest({ fetch, token, ...config });
     const state = await client.state();
     const list = changes(readOutput(state.baseFiles), doc);
     const upToDate = same(files, state.pr ? state.prFiles : state.baseFiles) || (!count(list) && !state.pr);

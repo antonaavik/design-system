@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { mockFigma } from '../../../../core/tests/mock-figma.mjs';
+import { readVariables } from '../../../../variables/read-figma.mjs';
+import { mockFigma } from '../../../../variables/tests/mock-figma.mjs';
 import { readJson } from '../scripts/lib.mjs';
-import { verify } from '../../../../core/verify.mjs';
+import { verify } from '../../../../variables/verify.mjs';
 import { merge } from '../scripts/merge.mjs';
 import { diff, scripts } from '../scripts/plan.mjs';
 
 const source = (f) => readFileSync(new URL(`../scripts/figma/${f}`, import.meta.url), 'utf8');
-const fixture = () => readJson(new URL('../../../../core/tests/fixture.json', import.meta.url));
+const fixture = () => readJson(new URL('../../../../variables/tests/fixture.json', import.meta.url));
 const AsyncFunction = (async () => {}).constructor;
 const run = (code, figma) => new AsyncFunction('figma', code)(figma);
 const get = (doc, col, name) => doc.collections.find((c) => c.name === col).variables.find((v) => v.name === name);
@@ -143,4 +144,9 @@ test('usage finds variables and layers', async () => {
   const { uses } = await run(source('usage.js').replace('IDS = []', `IDS = ${JSON.stringify([id, target])}`), figma);
   assert.deepEqual(uses[id].layers, [{ id: '2:1', name: 'Button' }]);
   assert.deepEqual(uses[target].variables, ['primary/600', 'info/600'].filter((n) => figma.vars.some((v) => v.name === n)));
+});
+
+test('the skill and the plugin read the same variables', async () => {
+  const figma = await filled();
+  assert.deepEqual(await readVariables(figma), await read(figma));
 });

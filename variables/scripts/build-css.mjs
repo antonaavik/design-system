@@ -1,7 +1,7 @@
-// Rebuilds css/tokens.css from tokens/. The plugin does this too, so it is only needed after changing core/.
+// Rebuilds css/tokens.css from tokens/. The plugin does this too, so it is only needed after changing variables/.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { CSS, makeOutput, readOutput } from '../core/output.mjs';
+import { CSS, makeOutput, readOutput } from '../output.mjs';
 import { readOutputFiles } from './output-files.mjs';
 
 const doc = readOutput(readOutputFiles('.'));
