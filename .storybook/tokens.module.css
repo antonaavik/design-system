@@ -1,0 +1,36 @@
+.page {
+  padding: var(--gap-sections);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--gap-items);
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  align-content: end;
+  gap: var(--gap-items);
+  padding: var(--padding-card);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+}
+
+.swatch {
+  block-size: var(--size-touch-min);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+}
+
+.bar {
+  block-size: var(--gap-items);
+  background: var(--accent-default);
+}
+
+.value {
+  color: var(--text-muted);
+}

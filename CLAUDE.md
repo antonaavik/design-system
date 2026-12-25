@@ -26,7 +26,7 @@ One design system shared by several brands, each with several themes. The curren
 
 ## Components
 
-Status: sending a component from Figma to a GitHub issue is built (`figma-plugin/src/components/`). The rest is planned. The user and Claude build the Button together first. Every later component is built by the agent, with the Button as its example.
+Status: sending a component from Figma to a GitHub issue is built (`figma-plugin/src/components/`). The setup for component code (React, Storybook, linters, browser tests, `npm run verify`) is built too. The rest is planned. The Button is the first component the agent builds. Once a person approves it, it is the example for every later component.
 
 ### Where the truth lives
 
@@ -67,11 +67,18 @@ components/button/
 4. The agent builds the component and opens a PR. A script, not the agent, copies the spec from the issue into `spec.md`. The agent cannot open Figma, so the issue must hold all it needs.
 5. Checks run, and a person reviews and merges.
 
+### Commands
+
+- `npm run verify`: every check in the repo. Run it before calling work done. `npm run verify components` runs only the component checks.
+- `npm run storybook`: opens Storybook, with a switch for brand and theme.
+
+Setup code lives in `.storybook/` and `tooling/`. `tooling/lint.test.mjs` proves that the linters catch bad code. Add a case there when you add a lint rule. ESLint stays on 9 and TypeScript on 6 until `eslint-plugin-jsx-a11y` and `typescript-eslint` support newer versions.
+
 ### Checks
 
 - Figma, by the plugin: raw colours and sizes, missing spec sections.
 - Component code, by linters: accessibility mistakes, raw colours, Brand or Primitives names.
-- Component in a browser, by tests: contrast, labels, keyboard focus, tap size.
+- Component in a browser, by tests: every story is checked for accessibility, including contrast and labels, in each brand and theme. Keyboard focus and tap size need tests in `<name>.test.tsx`.
 - Product apps, by shared lint rules: plain HTML elements where a component exists, raw colours, accessibility mistakes.
 - Product screens, by a design review: text that does not fit, such as a Button label cut off with an ellipsis. Check the design in Figma, and the running app with real text and at 200% text size. Components do not work around it, for example with a tooltip.
 - Linters do not cover all of accessibility. A person checks that labels are clear and screen readers make sense.
@@ -84,7 +91,7 @@ components/button/
 
 ## Keeping features separate
 
-- Each feature has its own folder, tests and GitHub check. Variables are the first: `variables/`, `figma-plugin/src/variables/`, `npm run test:variables` and the Tokens check. Components will get their own.
+- Each feature has its own folder, tests and GitHub check. Variables are the first: `variables/`, `figma-plugin/src/variables/`, `npm run test:variables` and the Tokens check. Component code has `components/`, `npm run verify components` and the Components check.
 - A feature does not import from another feature. The one exception: component code may read the variables rules, since components are built from variables.
 - The plugin and the skill may use a feature's folder. A feature's folder never imports from them, and they never import from each other.
 - Code used by two features moves to a shared place, such as `figma-plugin/src/shared/`, which knows nothing about any feature. Move it when the second feature needs it, not before.

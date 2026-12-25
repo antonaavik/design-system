@@ -1,0 +1,47 @@
+# Checks component code: types, linters, browser tests and the Storybook build.
+name: Components
+on:
+  pull_request:
+    paths:
+      - components/**
+      - .storybook/**
+      - tooling/**
+      - css/**
+      - variables/rules.json
+      - eslint.config.mjs
+      - stylelint.config.mjs
+      - tsconfig.json
+      - vitest.config.ts
+      - .github/workflows/components.yml
+      - package.json
+      - package-lock.json
+  push:
+    branches: [main]
+    paths:
+      - components/**
+      - .storybook/**
+      - tooling/**
+      - css/**
+      - variables/rules.json
+      - eslint.config.mjs
+      - stylelint.config.mjs
+      - tsconfig.json
+      - vitest.config.ts
+      - .github/workflows/components.yml
+      - package.json
+      - package-lock.json
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Verify components
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run verify components

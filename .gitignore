@@ -23,3 +23,6 @@ CLAUDE.local.md
 
 # Working files of the figma-variables skill, recreated on every read
 /figma/
+
+# Test screenshots from failed browser tests
+.vitest/
