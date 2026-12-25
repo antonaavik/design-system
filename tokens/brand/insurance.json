@@ -528,6 +528,60 @@
             "scopes": []
           }
         }
+      },
+      "control-sm": {
+        "$type": "dimension",
+        "$value": "{primitives.size.32}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:25:6",
+            "scopes": []
+          }
+        }
+      }
+    },
+    "font-size": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{primitives.size.16}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:16:2",
+            "scopes": []
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{primitives.size.14}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:25:4",
+            "scopes": []
+          }
+        }
+      }
+    },
+    "line-height": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{primitives.size.24}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:16:3",
+            "scopes": []
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{primitives.size.20}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:25:5",
+            "scopes": []
+          }
+        }
       }
     }
   }

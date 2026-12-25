@@ -78,6 +78,19 @@
             ]
           }
         }
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{brand.neutral.200}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:16:4",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
       }
     },
     "text": {
