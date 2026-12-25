@@ -1,0 +1,96 @@
+{
+  "layout": {
+    "padding": {
+      "control": {
+        "$type": "dimension",
+        "$value": "{brand.space.md}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:7:157",
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "card": {
+        "$type": "dimension",
+        "$value": "{brand.space.lg}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:7:158",
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      }
+    },
+    "gap": {
+      "items": {
+        "$type": "dimension",
+        "$value": "{brand.space.sm}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:7:159",
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "sections": {
+        "$type": "dimension",
+        "$value": "{brand.space.xl}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:7:160",
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      }
+    },
+    "radius": {
+      "control": {
+        "$type": "dimension",
+        "$value": "{brand.radius.md}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:7:161",
+            "scopes": [
+              "CORNER_RADIUS"
+            ]
+          }
+        }
+      },
+      "card": {
+        "$type": "dimension",
+        "$value": "{brand.radius.lg}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:7:162",
+            "scopes": [
+              "CORNER_RADIUS"
+            ]
+          }
+        }
+      }
+    },
+    "size": {
+      "touch-min": {
+        "$type": "dimension",
+        "$value": "{brand.size.touch-min}",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:7:163",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
