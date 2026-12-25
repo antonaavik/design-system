@@ -1,0 +1,144 @@
+.button {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* The minimum lets it become narrower than its label in a grid or flex row too. */
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--text-default);
+  font-family: 'Inter Variable', Inter, sans-serif;
+  font-weight: 600;
+}
+
+/* The outline is drawn on top, so it does not make the Button wider.
+   While transparent, it still shows the edge in high contrast mode. */
+.button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  border-radius: inherit;
+}
+
+.label {
+  flex: auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.medium {
+  min-block-size: var(--size-touch-min);
+  padding: var(--padding-control-y) var(--padding-control);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+}
+
+.small {
+  min-block-size: var(--size-control-sm);
+  padding: var(--padding-control-sm-y) var(--padding-control-sm);
+  border-radius: var(--radius-control-sm);
+  font-size: var(--font-size-control-sm);
+  line-height: var(--line-height-control-sm);
+}
+
+/* On touch screens, the area that reacts to a tap is higher than the small Button looks. */
+@media (any-pointer: coarse) {
+  .small::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 0;
+    block-size: 100%;
+    min-block-size: var(--size-touch-min);
+    translate: 0 -50%;
+  }
+}
+
+.primary {
+  background: var(--accent-default);
+  color: var(--text-on-solid);
+}
+
+.secondary::after {
+  border-color: var(--border-strong);
+}
+
+.destructive {
+  background: var(--danger-solid);
+  color: var(--text-on-solid);
+}
+
+.button:disabled {
+  color: var(--text-disabled);
+}
+
+.primary:disabled,
+.secondary:disabled,
+.destructive:disabled {
+  background: var(--bg-disabled);
+}
+
+.secondary:disabled::after {
+  border-color: transparent;
+}
+
+@media (hover: hover) {
+  .primary:hover:enabled {
+    background: var(--accent-hover);
+  }
+
+  .secondary:hover:enabled,
+  .tertiary:hover:enabled {
+    background: var(--bg-hover);
+  }
+
+  .destructive:hover:enabled {
+    background: var(--danger-solid-hover);
+  }
+}
+
+/* After hover, so a Button that is both hovered and pressed looks pressed. */
+.primary:active:enabled {
+  background: var(--accent-pressed);
+}
+
+.secondary:active:enabled,
+.tertiary:active:enabled {
+  background: var(--bg-pressed);
+}
+
+.destructive:active:enabled {
+  background: var(--danger-solid-pressed);
+}
+
+/* The ring has the same corners as the Button. An outline on the Button itself would be rounder,
+   so it is drawn just inside the edge of an element that reaches 4px outside: a 2px gap and a 2px ring. */
+.ring {
+  --ring-inset: -4px;
+
+  position: absolute;
+  inset: var(--ring-inset);
+  display: none;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.button:focus-visible {
+  outline: none;
+}
+
+.button:focus-visible > .ring {
+  display: block;
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+}
