@@ -26,7 +26,7 @@ One design system shared by several brands, each with several themes. The curren
 
 ## Components
 
-Status: sending a component from Figma to a GitHub issue is built (`figma-plugin/src/components/`). The setup for component code (React, Storybook, linters, browser tests, `npm run verify`) is built too. The rest is planned. The Button is the first component the agent builds. Once a person approves it, it is the example for every later component.
+Status: sending a component from Figma to a GitHub issue is built (`figma-plugin/src/components/`). The setup for component code (React, Storybook, linters, browser tests, `npm run verify`) and the local factory (`factory/`) are built too. The rest is planned. The Button is the first component the agent builds. Once a person approves it, it is the example for every later component.
 
 ### Where the truth lives
 
@@ -67,9 +67,23 @@ components/button/
 4. The agent builds the component and opens a PR. A script, not the agent, copies the spec from the issue into `spec.md`. The agent cannot open Figma, so the issue must hold all it needs.
 5. Checks run, and a person reviews and merges.
 
+### The factory
+
+`npm run factory` does step 4 on this computer. It waits for new issues with the `agent` label and builds them one at a time, until you stop it with Ctrl+C. `npm run factory -- <issue number>` builds one issue now. `factory/factory.yaml` describes it in the [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) format, and `factory/runtime/` runs it.
+
+- Stages: prepare, build, verify, review, deliver. Prepare, verify and deliver are scripts. Build and review are agents, with their instructions in `factory/workers/`.
+- Agents only have file tools, in their own copy of the repository. They have no terminal, web access, GitHub or Figma. Keep it that way: scripts run every command.
+- Only the component's `.tsx`, `.ts` and `.css` files leave the agent's copy, to a clean copy that is checked and sent.
+- After 4 build rounds, or when the builder has a question, the run stops and sends nothing. To answer a question, change the spec or component in Figma, send it again and rerun.
+- It reads `main` on GitHub, so push changes to the setup or `CLAUDE.md` before running it.
+- Runs are kept in `~/.design-system-factory/`.
+- An issue is built once, and again only when its text changes. To retry a failed one, give its number.
+- Not built yet: changing a pull request after review comments.
+
 ### Commands
 
 - `npm run verify`: every check in the repo. Run it before calling work done. `npm run verify components` runs only the component checks.
+- `npm run factory`: waits for component issues, builds them and opens pull requests.
 - `npm run storybook`: opens Storybook, with a switch for brand and theme.
 
 Setup code lives in `.storybook/` and `tooling/`. `tooling/lint.test.mjs` proves that the linters catch bad code. Add a case there when you add a lint rule. ESLint stays on 9 and TypeScript on 6 until `eslint-plugin-jsx-a11y` and `typescript-eslint` support newer versions.

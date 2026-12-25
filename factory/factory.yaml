@@ -1,0 +1,65 @@
+# The factory that builds components, in the Open Factory Spec format (https://github.com/warpdotdev/open-factory-spec).
+# factory/runtime/ runs it on this computer. It supports only what this file uses.
+schemaVersion: "0.2.0"
+name: design-system
+description: Turns a GitHub issue from Send to Code into a pull request with the component.
+
+codeForges: [github]
+repositories:
+  - owner: antonaavik
+    name: design-system
+
+workerDefaults:
+  harness:
+    type: claude-code
+    model: claude-opus-5-6
+
+# "when" holds the exact result of the stage, so a script can follow the arrows without guessing.
+# Stages with x-module are scripts in factory/runtime/modules/. The others are agents.
+# If a stage gives a result that has no arrow, the run stops and shows why.
+blueprint:
+  worker: foreman
+  x-max-builds: 4
+  start:
+    to: prepare
+  stages:
+    prepare:
+      worker: foreman
+      x-module: prepare
+      prompt: Check the issue, make a fresh copy of the repository and copy the spec from the issue into spec.md.
+      outputs: ready
+      to:
+        - stage: build
+          when: ready
+    build:
+      worker: builder
+      prompt: Build the component from the issue. If you get a list of problems, fix them.
+      outputs: done, or question with what is unclear
+      to:
+        - stage: verify
+          when: done
+    verify:
+      worker: foreman
+      x-module: verify
+      prompt: Check that only the component's own files changed, then run npm run verify.
+      outputs: passed, or failed with the problems
+      to:
+        - stage: review
+          when: passed
+        - stage: build
+          when: failed
+    review:
+      worker: reviewer
+      prompt: Compare the component with the issue.
+      outputs: approved, or changes with the problems
+      to:
+        - stage: deliver
+          when: approved
+        - stage: build
+          when: changes
+    deliver:
+      worker: foreman
+      x-module: deliver
+      prompt: Commit the component to its own branch and open a pull request. A person reviews and merges it.
+      outputs: delivered
+      to: end

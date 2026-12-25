@@ -1,0 +1,30 @@
+# Tests the local factory with pretend agents. It never runs a real agent on GitHub.
+name: Factory
+on:
+  pull_request:
+    paths:
+      - factory/**
+      - .github/workflows/factory.yml
+      - package.json
+      - package-lock.json
+  push:
+    branches: [main]
+    paths:
+      - factory/**
+      - .github/workflows/factory.yml
+      - package.json
+      - package-lock.json
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Test factory
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:factory

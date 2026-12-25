@@ -7,6 +7,7 @@ const checks = {
   variables: ['check:tokens', 'test:variables'],
   plugin: ['test:plugin', 'build:plugin'],
   skill: ['test:skill'],
+  factory: ['test:factory'],
   components: ['typecheck', 'lint:js', 'lint:css', 'test:lint', 'test:components', 'build:storybook'],
 };
 
