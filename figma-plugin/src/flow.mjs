@@ -1,8 +1,7 @@
 // What happens behind the buttons. Kept apart from main.mjs so it can be tested without Figma.
 import { readVariables } from '../../core/read-figma.mjs';
 import { verify } from '../../core/verify.mjs';
-import { toFiles, fromFiles } from '../../core/tokens.mjs';
-import { toCss } from '../../core/css.mjs';
+import { makeOutput, readOutput } from '../../core/output.mjs';
 import { changes, count, lines, markdown } from '../../core/changes.mjs';
 import { github } from './github.mjs';
 
@@ -16,11 +15,10 @@ export function createFlow({ figma, fetch, config, post }) {
     const doc = await readVariables(figma);
     const { errors } = verify(doc);
     if (errors.length) return { errors };
-    toCss(doc); // throws if two variables would get the same CSS name
-    const files = toFiles(doc);
+    const files = makeOutput(doc); // throws if two variables would get the same CSS name
     const client = github({ fetch, token, ...config });
     const state = await client.state();
-    const list = changes(fromFiles(state.baseFiles), doc);
+    const list = changes(readOutput(state.baseFiles), doc);
     const upToDate = same(files, state.pr ? state.prFiles : state.baseFiles) || (!count(list) && !state.pr);
     const key = JSON.stringify([files, state.baseSha, state.pr?.sha ?? null]);
     return { files, client, state, list, upToDate, key };

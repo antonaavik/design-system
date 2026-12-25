@@ -1,5 +1,6 @@
 // The few GitHub calls the plugin needs. Never force-pushes, and only writes to its own branches.
-const FOLDER = 'tokens/';
+import { isOutput } from '../../core/output.mjs';
+
 const BRANCH = 'figma/variables-';
 const TITLE = 'Update design tokens from Figma';
 
@@ -25,12 +26,12 @@ export function github({ fetch, token, owner, repo, base }) {
 
   const headOf = async (branch) => (await call('GET', `/git/ref/heads/${branch}`)).object.sha;
 
-  async function readTokens(commit) {
+  async function readFiles(commit) {
     const { tree, truncated } = await call('GET', `/git/trees/${commit}?recursive=1`);
     if (truncated) throw new Error('The repository is too large to read in one go.');
-    const blobs = tree.filter((f) => f.type === 'blob' && f.path.startsWith(FOLDER) && f.path.endsWith('.json'));
+    const blobs = tree.filter((f) => f.type === 'blob' && isOutput(f.path));
     const texts = await Promise.all(blobs.map((f) => call('GET', `/git/blobs/${f.sha}`, null, 'application/vnd.github.raw+json')));
-    return Object.fromEntries(blobs.map((f, i) => [f.path.slice(FOLDER.length), texts[i]]));
+    return Object.fromEntries(blobs.map((f, i) => [f.path, texts[i]]));
   }
 
   return {
@@ -39,7 +40,7 @@ export function github({ fetch, token, owner, repo, base }) {
       const [baseSha, pulls] = await Promise.all([headOf(base), call('GET', `/pulls?state=open&base=${base}&per_page=100`)]);
       const open = pulls.find((p) => p.head.ref.startsWith(BRANCH) && p.head.repo?.full_name.toLowerCase() === `${owner}/${repo}`.toLowerCase());
       const pr = open ? { number: open.number, url: open.html_url, branch: open.head.ref, sha: open.head.sha } : null;
-      const [baseFiles, prFiles] = await Promise.all([readTokens(baseSha), pr ? readTokens(pr.sha) : null]);
+      const [baseFiles, prFiles] = await Promise.all([readFiles(baseSha), pr ? readFiles(pr.sha) : null]);
       return { baseSha, baseFiles, pr, prFiles };
     },
 
@@ -50,9 +51,9 @@ export function github({ fetch, token, owner, repo, base }) {
       const existing = pr ? state.prFiles : state.baseFiles;
       const tree = [
         ...Object.entries(files).filter(([path, text]) => existing[path] !== text)
-          .map(([path, content]) => ({ path: FOLDER + path, mode: '100644', type: 'blob', content })),
+          .map(([path, content]) => ({ path, mode: '100644', type: 'blob', content })),
         ...Object.keys(existing).filter((path) => !(path in files))
-          .map((path) => ({ path: FOLDER + path, mode: '100644', type: 'blob', sha: null })),
+          .map((path) => ({ path, mode: '100644', type: 'blob', sha: null })),
       ];
       const parentCommit = await call('GET', `/git/commits/${parent}`);
       const newTree = await call('POST', '/git/trees', { base_tree: parentCommit.tree.sha, tree });

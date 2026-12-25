@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { toFiles, fromFiles } from '../tokens.mjs';
 import { toCss } from '../css.mjs';
+import { CSS, makeOutput, readOutput } from '../output.mjs';
 import { changes, count, lines, markdown } from '../changes.mjs';
 import { verify } from '../verify.mjs';
 import { index } from '../lib.mjs';
@@ -52,6 +53,15 @@ test('CSS keeps the links between layers', () => {
   assert.match(block('[data-brand]'), /--padding-control: var\(--brand-space-md\);/);
   const defined = new Set([...css.matchAll(/^ {2}(--[\w-]+):/gm)].map((m) => m[1]));
   for (const [, used] of css.matchAll(/var\((--[\w-]+)\)/g)) assert.ok(defined.has(used), used);
+});
+
+test('the CSS can be rebuilt exactly from the token files', () => {
+  const doc = fixture();
+  // Figma lists new variables last, while JSON sorts number-like names.
+  doc.collections[0].variables.push({ id: 'new', name: 'size/2', type: 'FLOAT', scopes: [], description: '', values: { Default: 2 } });
+  const files = makeOutput(doc);
+  assert.match(files[CSS], /--primitives-size-2: 2px;/);
+  assert.deepEqual(makeOutput(readOutput(files)), files);
 });
 
 test('CSS refuses two variables with the same name', () => {

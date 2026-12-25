@@ -1,6 +1,6 @@
 # Send to Code
 
-Figma plugin that sends the variables of the Design-System file to GitHub as a pull request. It uses no AI.
+Figma plugin that sends the variables of the Design-System file to GitHub as a pull request, with the token files and the CSS made from them. It uses no AI.
 
 ## Set up (each person, once)
 
@@ -19,4 +19,4 @@ After pulling changes to `core/` or `figma-plugin/`, run `npm run build:plugin` 
 - `src/flow.mjs`: read → check the rules → compare with GitHub → review → send
 - `src/github.mjs`: the GitHub calls. It adds commits to an open `figma/variables-…` PR, or opens a new one. It never force-pushes or writes to the main branch.
 - `config.json`: the repository and Figma file it works with
-- `../core/`: rules, token files and change list, shared with the `figma-variables` skill and the GitHub check
+- `../core/`: rules, token files, CSS and change list, shared with the `figma-variables` skill and the GitHub check

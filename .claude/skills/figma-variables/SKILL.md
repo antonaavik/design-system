@@ -50,4 +50,4 @@ The rules and checks are in `core/` at the project root, shared with the Figma p
 
 ## Sending to code
 
-This skill only changes Figma. To bring changes into code, the user runs the "Send to Code" plugin in Figma. Claude cannot run it. Never write `tokens/` directly.
+This skill only changes Figma. To bring changes into code, the user runs the "Send to Code" plugin in Figma. Claude cannot run it. Never write `tokens/` or `css/tokens.css` directly.

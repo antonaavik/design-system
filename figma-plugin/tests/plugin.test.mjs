@@ -100,7 +100,8 @@ test('first send opens a PR, and checking alone writes nothing', async () => {
   assert.deepEqual([sent.view, sent.updated], ['sent', false]);
   const [pr] = gh.pulls;
   assert.match(pr.head.ref, /^figma\/variables-\d{8}-\d{6}$/);
-  assert.equal(Object.keys(gh.files(pr.head.ref)).length, 8); // 7 token files and the README
+  assert.equal(Object.keys(gh.files(pr.head.ref)).length, 9); // 7 token files, the CSS and the README
+  assert.match(gh.files(pr.head.ref)['css/tokens.css'], /--accent-default: var\(--brand-primary-600\);/)
   assert.deepEqual(gh.files('main'), { 'README.md': 'hi' });
   assert.equal((await act('check')).view, 'current');
 });
@@ -112,7 +113,7 @@ test('a second send updates the open PR', async () => {
   assert.equal((await act('check')).pr.number, gh.pulls[0].number);
   assert.equal((await act('send')).updated, true);
   assert.equal(gh.pulls.length, 1);
-  assert.match(gh.files(gh.pulls[0].head.ref)['tokens/primitives.json'], /#003399/);
+  for (const path of ['tokens/primitives.json', 'css/tokens.css']) assert.match(gh.files(gh.pulls[0].head.ref)[path], /#003399/);
 });
 
 test('after a merge, only the difference is sent, in a new PR', async () => {

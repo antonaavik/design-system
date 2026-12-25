@@ -26,9 +26,9 @@ Ask the user before generating code that depends on these:
 ## From Figma to code
 
 1. The "Send to Code" plugin (`figma-plugin/`) checks the variables and opens or updates a GitHub PR. No AI.
-2. The PR changes `tokens/`, in the Design Tokens format (2025.10). Only the plugin writes there. Never edit those files by hand, or create them yourself.
-3. `npm run build:css` turns `tokens/` into `dist/tokens.css`. Components use only the Semantic and Layout names, such as `--accent-default`.
+2. The PR changes `tokens/`, in the Design Tokens format (2025.10), and `css/tokens.css`, made from it. Never edit those files by hand. The GitHub check fails if they do not match.
+3. Components use only the Semantic and Layout names, such as `--accent-default`.
 
-`core/` holds the rules and conversions shared by the plugin, the `figma-variables` skill and the GitHub check. It must not use Node APIs, because the plugin bundles it. After changing it, run `npm test` and `npm run build:plugin`.
+`core/` holds the rules and conversions shared by the plugin, the `figma-variables` skill and the GitHub check. It must not use Node APIs, because the plugin bundles it. After changing it, run `npm test` and `npm run build:plugin`. If the change affects the CSS, also run `npm run build:css` and commit the result.
 
 Planned, not built: for components, the plugin creates a GitHub issue with the `agent` label, and an agent implements it.

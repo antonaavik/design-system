@@ -1,15 +1,13 @@
-// Usage: node scripts/build-css.mjs [tokens folder] [output file]
+// Rebuilds css/tokens.css from tokens/. The plugin does this too, so it is only needed after changing core/.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { fromFiles } from '../core/tokens.mjs';
-import { toCss } from '../core/css.mjs';
-import { readTokenFiles } from './token-files.mjs';
+import { CSS, makeOutput, readOutput } from '../core/output.mjs';
+import { readOutputFiles } from './output-files.mjs';
 
-const [source = 'tokens', out = 'dist/tokens.css'] = process.argv.slice(2);
-const doc = fromFiles(readTokenFiles(source));
+const doc = readOutput(readOutputFiles('.'));
 if (!doc) console.log('No tokens yet, so no CSS was made. Send them from the Figma plugin.');
 else {
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, toCss(doc));
-  console.log(`Wrote ${out}`);
+  mkdirSync(dirname(CSS), { recursive: true });
+  writeFileSync(CSS, makeOutput(doc)[CSS]);
+  console.log(`Wrote ${CSS}`);
 }
