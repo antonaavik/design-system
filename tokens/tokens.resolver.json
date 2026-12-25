@@ -1,0 +1,66 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "version": "2025.10",
+  "sets": {
+    "primitives": {
+      "sources": [
+        {
+          "$ref": "primitives.json"
+        }
+      ]
+    },
+    "layout": {
+      "sources": [
+        {
+          "$ref": "layout.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "brand": {
+      "contexts": {
+        "Insurance": [
+          {
+            "$ref": "brand/insurance.json"
+          }
+        ],
+        "Budgeting": [
+          {
+            "$ref": "brand/budgeting.json"
+          }
+        ]
+      },
+      "default": "Insurance"
+    },
+    "theme": {
+      "contexts": {
+        "Light": [
+          {
+            "$ref": "semantic/light.json"
+          }
+        ],
+        "Dark": [
+          {
+            "$ref": "semantic/dark.json"
+          }
+        ]
+      },
+      "default": "Light"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/primitives"
+    },
+    {
+      "$ref": "#/modifiers/brand"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    },
+    {
+      "$ref": "#/sets/layout"
+    }
+  ]
+}
