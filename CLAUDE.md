@@ -26,7 +26,7 @@ One design system shared by several brands, each with several themes. The curren
 
 ## Components
 
-Status: planned, nothing below is built yet. The user and Claude build the Button together first. Every later component is built by the agent, with the Button as its example.
+Status: sending a component from Figma to a GitHub issue is built (`figma-plugin/src/components/`). The rest is planned. The user and Claude build the Button together first. Every later component is built by the agent, with the Button as its example.
 
 ### Where the truth lives
 
@@ -73,6 +73,7 @@ components/button/
 - Component code, by linters: accessibility mistakes, raw colours, Brand or Primitives names.
 - Component in a browser, by tests: contrast, labels, keyboard focus, tap size.
 - Product apps, by shared lint rules: plain HTML elements where a component exists, raw colours, accessibility mistakes.
+- Product screens, by a design review: text that does not fit, such as a Button label cut off with an ellipsis. Check the design in Figma, and the running app with real text and at 200% text size. Components do not work around it, for example with a tooltip.
 - Linters do not cover all of accessibility. A person checks that labels are clear and screen readers make sense.
 
 ### For product teams

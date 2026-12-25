@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addButton } from '../src/button.mjs';
-import { createFlow } from '../src/variables/flow.mjs';
+import { addButtons } from '../src/button.mjs';
+import { createSession } from '../src/shared/session.mjs';
+import { variablesFlow } from '../src/variables/flow.mjs';
 import { filledFigma } from '../../variables/tests/mock-figma.mjs';
 
 const config = { owner: 'me', repo: 'ds', base: 'main', fileKey: 'KEY' };
@@ -62,7 +63,8 @@ function mockGitHub() {
 async function setup({ token = 'good' } = {}) {
   const figma = pluginFigma(), gh = mockGitHub(), posts = [];
   if (token) figma.store['github-token'] = token;
-  const handle = createFlow({ figma, fetch: gh.fetch, config, post: (m) => posts.push(m) });
+  const post = (m) => posts.push(m);
+  const handle = createSession({ figma, config, post, tab: 'variables', features: { variables: variablesFlow({ figma, fetch: gh.fetch, config, post }) } });
   const act = async (type, extra) => { await handle({ type, ...extra }); return posts.at(-1); };
   const set = (name, value) => { const v = figma.vars.find((x) => x.name === name); v.valuesByMode[Object.keys(v.valuesByMode)[0]] = value; };
   return { figma, gh, posts, act, set };
@@ -179,14 +181,20 @@ test('refuses to run in another file', async () => {
 test('adds the button once, only in the right file, and survives missing edit access', () => {
   let data = {}, sets = 0;
   const root = { getRelaunchData: () => data, setRelaunchData: (d) => { data = d; sets++; } };
-  addButton({ root, fileKey: 'OTHER' }, config);
+  addButtons({ root, fileKey: 'OTHER' }, config);
   assert.equal(sets, 0);
-  addButton({ root, fileKey: 'KEY' }, config);
-  addButton({ root, fileKey: 'KEY' }, config);
+  addButtons({ root, fileKey: 'KEY' }, config);
+  addButtons({ root, fileKey: 'KEY' }, config);
   assert.equal(sets, 1);
+  const got = [], node = (name, rest) => ({ name, getRelaunchData: () => ({}), setRelaunchData: (d) => { got.push([name, ...Object.keys(d)]); }, ...rest });
+  const component = node('set', { type: 'COMPONENT_SET', children: [node('variant')] });
+  addButtons({ root, fileKey: 'OTHER' }, config, [component]);
+  assert.deepEqual(got, []);
+  addButtons({ root, fileKey: 'KEY' }, config, [component]);
+  assert.deepEqual(got, [['set', 'open'], ['variant', 'open']]);
   const manifest = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
   assert.deepEqual(Object.keys(data), manifest.relaunchButtons.map((b) => b.command));
   root.getRelaunchData = () => ({});
   root.setRelaunchData = () => { throw new Error('read-only'); };
-  addButton({ root, fileKey: 'KEY' }, config);
+  addButtons({ root, fileKey: 'KEY' }, config);
 });

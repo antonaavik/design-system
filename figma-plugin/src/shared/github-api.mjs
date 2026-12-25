@@ -1,5 +1,6 @@
 // Calls the GitHub API for one repository and explains errors in plain words. Knows nothing about any feature.
-export function githubApi({ fetch, token, owner, repo }) {
+// needs: the token permissions the feature uses, for the error message.
+export function githubApi({ fetch, token, owner, repo, needs }) {
   const root = `https://api.github.com/repos/${owner}/${repo}`;
 
   async function call(method, path, body, accept = 'application/vnd.github+json') {
@@ -14,8 +15,8 @@ export function githubApi({ fetch, token, owner, repo }) {
     if (res.ok) return res.status === 204 ? null : accept.includes('raw') ? res.text() : res.json();
     if (res.status === 401) throw Object.assign(new Error('GitHub did not accept the token. It may have expired.'), { auth: true });
     if (res.status === 403 || res.status === 404)
-      throw Object.assign(new Error(`The GitHub token cannot do this in ${owner}/${repo}. It needs read and write access to Contents and Pull requests.`), { auth: true });
-    if (res.status === 409 || res.status === 422) throw new Error('GitHub refused the change, probably because the branch was just updated. Check again.');
+      throw Object.assign(new Error(`The GitHub token cannot do this in ${owner}/${repo}. It needs read and write access to ${needs}.`), { auth: true });
+    if (res.status === 409 || res.status === 422) throw new Error('GitHub refused the change, probably because something was just updated there. Check again.');
     throw new Error(`GitHub answered with an error (${res.status}). Try again later.`);
   }
 

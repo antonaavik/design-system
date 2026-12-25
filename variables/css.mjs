@@ -3,7 +3,7 @@ import { rules, parseAlias, index } from './lib.mjs';
 import { slug } from './tokens.mjs';
 
 // Components use Semantic and Layout, so those names have no prefix: --accent-default, but --brand-primary-600.
-const cssName = (collection, name) => {
+export const cssName = (collection, name) => {
   const path = name.replace(/\//g, '-');
   return rules.collections[collection].hidden ? `--${slug(collection)}-${path}` : `--${path}`;
 };

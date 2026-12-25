@@ -6,7 +6,7 @@ const BRANCH = 'figma/variables-';
 const TITLE = 'Update design tokens from Figma';
 
 export function variablesPullRequest({ fetch, token, owner, repo, base }) {
-  const call = githubApi({ fetch, token, owner, repo });
+  const call = githubApi({ fetch, token, owner, repo, needs: 'Contents and Pull requests' });
   const headOf = async (branch) => (await call('GET', `/git/ref/heads/${branch}`)).object.sha;
 
   async function readFiles(commit) {
